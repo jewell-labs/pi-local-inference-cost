@@ -1,3 +1,5 @@
 node_modules/
 .DS_Store
 .pi/
+proof/sample.json
+proof/model-cards.json

@@ -1,20 +1,23 @@
 {
-  "name": "jewell-labs-extensions",
-  "version": "0.1.0",
-  "description": "Pi extension that records Apple Silicon package power for each turn, tool call, and shell command.",
+  "name": "pi-local-inference-cost",
+  "version": "0.2.0",
+  "description": "Pi extension that applies a measured dollar rate to local models.",
   "type": "module",
   "license": "MIT",
+  "scripts": {
+    "test": "node --test test/card.test.js"
+  },
   "keywords": [
     "pi-package",
     "pi",
     "pi-extension",
-    "pi-power",
-    "macmon",
-    "apple-silicon"
+    "pi-local-inference-cost",
+    "local-models",
+    "cost"
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jewell-labs/extensions.git"
+    "url": "git+https://github.com/jewell-labs/pi-local-inference-cost.git"
   },
   "files": [
     "extensions",
@@ -24,7 +27,7 @@
   ],
   "pi": {
     "extensions": [
-      "./extensions/pi-power/index.js"
+      "./extensions/index.js"
     ]
   },
   "peerDependencies": {
