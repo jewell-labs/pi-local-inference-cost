@@ -1,4 +1,4 @@
-# jewell-labs/extensions
+# jewell-labs/pi-local-inference-cost
 
 Pi extension that records Apple Silicon package power for each turn, tool call, and `!` command.
 
@@ -11,7 +11,7 @@ This package is not published to npm.
 From any trusted project:
 
 ```bash
-pi install -l git:github.com/jewell-labs/extensions@v0.1.0
+pi install -l git:github.com/jewell-labs/pi-local-inference-cost@v0.1.0
 brew install macmon
 ```
 
@@ -20,13 +20,13 @@ brew install macmon
 Try it once without saving the install:
 
 ```bash
-pi -e git:github.com/jewell-labs/extensions@v0.1.0
+pi -e git:github.com/jewell-labs/pi-local-inference-cost@v0.1.0
 ```
 
 Remove it with the same source string:
 
 ```bash
-pi remove git:github.com/jewell-labs/extensions@v0.1.0
+pi remove git:github.com/jewell-labs/pi-local-inference-cost@v0.1.0
 ```
 
 Add this to the project's `.gitignore`. The log stores the first 120 characters of each `!` command.

@@ -10,8 +10,10 @@
  * Pi loads this file with jiti. Do not start macmon from this factory.
  */
 import { spawn } from "node:child_process";
-import { appendFileSync, existsSync, mkdirSync } from "node:fs";
-import { delimiter } from "node:path";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { delimiter, join } from "node:path";
+import { mergeModelCards, priceClassifier } from "./card.js";
 
 const INTERVAL_MS = 200;
 const RAILS = [
@@ -186,11 +188,47 @@ function measureExec(local) {
   };
 }
 
+const CARDS_PATH = join(homedir(), ".pi", "agent", "local-model-cards.json");
+const MODELS_PATH = join(homedir(), ".pi", "agent", "models.json");
+
+function applyModelCards() {
+  try {
+    if (!existsSync(CARDS_PATH)) return;
+    const cards = JSON.parse(readFileSync(CARDS_PATH, "utf8"));
+    const current = existsSync(MODELS_PATH) ? JSON.parse(readFileSync(MODELS_PATH, "utf8")) : {};
+    const next = mergeModelCards(current, cards.models || cards);
+    const tmp = `${MODELS_PATH}.${process.pid}.tmp`;
+    writeFileSync(tmp, `${JSON.stringify(next, null, 2)}\n`);
+    renameSync(tmp, MODELS_PATH);
+  } catch {
+    // A missing card must not stop the session.
+  }
+}
+
+function readCards() {
+  try {
+    if (!existsSync(CARDS_PATH)) return {};
+    const parsed = JSON.parse(readFileSync(CARDS_PATH, "utf8"));
+    return parsed.models || parsed;
+  } catch {
+    return {};
+  }
+}
+
 export default function piPower(pi) {
-  pi.on("session_start", (_event, ctx) => {
+
+  pi.on("session_start", async (_event, ctx) => {
+    const registry = ctx.modelRegistry;
+    if (!registry.classify.__priced) {
+      const original = registry.classify.bind(registry);
+      const wrapped = (model, context, options) => original(priceClassifier(model, readCards()), context, options);
+      wrapped.__priced = true;
+      registry.classify = wrapped;
+    }
     ui = ctx.ui;
     samplerError = "";
     startSampler();
+    applyModelCards();
   });
 
   pi.on("session_shutdown", () => {

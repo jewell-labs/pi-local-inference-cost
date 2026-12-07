@@ -4,6 +4,9 @@
   "description": "Pi extension that records Apple Silicon package power for each turn, tool call, and shell command.",
   "type": "module",
   "license": "MIT",
+  "scripts": {
+    "test": "node --test test/card.test.js"
+  },
   "keywords": [
     "pi-package",
     "pi",
@@ -14,7 +17,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jewell-labs/extensions.git"
+    "url": "git+https://github.com/jewell-labs/pi-local-inference-cost.git"
   },
   "files": [
     "extensions",
