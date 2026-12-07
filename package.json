@@ -27,7 +27,7 @@
   ],
   "pi": {
     "extensions": [
-      "./extensions/pi-power/index.js"
+      "./extensions/index.js"
     ]
   },
   "peerDependencies": {

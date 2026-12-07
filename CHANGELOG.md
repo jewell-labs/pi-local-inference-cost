@@ -5,6 +5,7 @@
 - Remove the macmon turn, tool, and shell logger.
 - Apply a measured dollars-per-million rate from `~/.pi/agent/local-model-cards.json`.
 - Stamp that rate onto classifier calls. Pi 1.8.0 does not apply `modelOverrides` to them.
+- The extension does not measure, and it does not reject a rate that failed a meter check.
 
 ## [0.1.0] - 2026-12-05
 

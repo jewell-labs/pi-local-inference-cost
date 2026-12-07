@@ -6,7 +6,7 @@ Host: 27.2.1
 
 ## Assumptions
 
-- The reference is macmon macmon 0.12.2 `gpu_power`, `ram_power`, and `dcs_power`. `chip_power` is not the target. Other CPU load moves `chip_power` and does not move these three rails.
+- The reference is macmon 0.12.2 `gpu_power`, `ram_power`, and `dcs_power`. `chip_power` is not the target. Other CPU load moves `chip_power` and does not move these three rails.
 - The machine is the host that captured this sample (Apple M1 Max). The three channel ids are the macOS 27 table for `com.apple.driver.AppleT6000CLPCv3`. They are not a lookup for every Mac.
 - These watts are package rails, not wall power, and not a calibration. The dollar line uses $0.30/kWh only after a pass. It is not the utility bill.
 - An Apple container is a Linux VM. It cannot see the host's AppleCLPC counters. A measurement taken inside the container would read the VM and could not prove agreement with host macmon. The container only judges the host sample.

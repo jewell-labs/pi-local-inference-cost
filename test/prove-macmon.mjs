@@ -92,7 +92,7 @@ Host: ${sample.host}
 
 ## Assumptions
 
-- The reference is macmon ${sample.macmonVersion} \`gpu_power\`, \`ram_power\`, and \`dcs_power\`. \`chip_power\` is not the target. Other CPU load moves \`chip_power\` and does not move these three rails.
+- The reference is ${sample.macmonVersion} \`gpu_power\`, \`ram_power\`, and \`dcs_power\`. \`chip_power\` is not the target. Other CPU load moves \`chip_power\` and does not move these three rails.
 - The machine is the host that captured this sample (${sample.chip}). The three channel ids are the macOS 27 table for \`com.apple.driver.AppleT6000CLPCv3\`. They are not a lookup for every Mac.
 - These watts are package rails, not wall power, and not a calibration. The dollar line uses $0.30/kWh only after a pass. It is not the utility bill.
 - An Apple container is a Linux VM. It cannot see the host's AppleCLPC counters. A measurement taken inside the container would read the VM and could not prove agreement with host macmon. The container only judges the host sample.
@@ -121,7 +121,15 @@ Reproduce: \`node test/prove-macmon.mjs\`
 `;
 }
 
+function assertChip() {
+  const listed = sh("ioreg -r -c AppleCLPC -d 1");
+  if (!listed.includes("com.apple.driver.AppleT6000CLPCv3")) {
+    throw new Error("channel ids are for com.apple.driver.AppleT6000CLPCv3; this Mac is not that chip");
+  }
+}
+
 async function capture() {
+  assertChip();
   const dir = join(tmpdir(), `macmon-proof-${process.pid}`);
   mkdirSync(dir);
   writeFileSync(join(dir, "read.c"), READER);
