@@ -1,5 +1,5 @@
 {
-  "name": "jewell-labs-extensions",
+  "name": "pi-local-inference-cost",
   "version": "0.2.0",
   "description": "Pi extension that applies a measured dollar rate to local models.",
   "type": "module",
