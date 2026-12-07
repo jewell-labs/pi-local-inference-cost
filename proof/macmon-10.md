@@ -1,7 +1,7 @@
 # Proof: three-rail query within 10% of macmon
 
 Verdict: **PASS**
-Generated: 2026-12-07T07:41:07.139Z
+Generated: 2026-12-07T08:08:32.761Z
 Host: 27.2.1
 
 ## Assumptions
@@ -26,11 +26,11 @@ Host: 27.2.1
 
 | Rail | Ours (W) | macmon (W) | Error | Within 10% |
 |---|---|---|---|---|
-| GPU | 23.53 | 23.18 | 1.48% | yes |
-| DRAM | 4.71 | 4.66 | 1.03% | yes |
-| DCS | 4.62 | 4.58 | 0.80% | yes |
+| GPU | 20.96 | 20.34 | 3.04% | yes |
+| DRAM | 4.23 | 4.12 | 2.61% | yes |
+| DCS | 4.23 | 4.11 | 2.73% | yes |
 
-Span: 3.784 s. GPU active: true. Samples in window: 38.
-Priced: 124.31 J, $0.00001036 at $0.30/kWh.
+Span: 4.492 s. GPU active: true. Samples in window: 45.
+Priced: 132.16 J, $0.00001101 at $0.30/kWh.
 
 Reproduce: `node test/prove-macmon.mjs`
